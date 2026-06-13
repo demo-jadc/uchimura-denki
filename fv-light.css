@@ -63,9 +63,9 @@ body.is-in [data-reveal]{opacity:1; transform:none}
   font-family:var(--en); font-weight:700;
   font-size:clamp(74px,11.4vw,172px); line-height:.9; text-align:right;
   letter-spacing:-.02em; user-select:none; pointer-events:none;
-  /* 墨の太い輪郭＋淡い塗りで、金属の上でもくっきり主役化（金属が文字の隙間に透ける） */
-  color:rgba(23,26,32,.14);
-  -webkit-text-stroke:2px rgba(23,26,32,.82);
+  /* 墨黒よりわずかにグレー寄りの輪郭＋淡い塗り（金属の上でも主役・文字に金属が透ける） */
+  color:rgba(58,64,74,.13);
+  -webkit-text-stroke:2px rgba(58,64,74,.74);
   text-shadow:0 6px 26px rgba(255,255,255,.5);
   opacity:0; transition:opacity 1.6s ease .3s;
 }
