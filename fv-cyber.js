@@ -19,7 +19,7 @@ try {
 if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, isMobile ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.3;
+  renderer.toneMappingExposure = 1.35;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
@@ -28,19 +28,21 @@ if (renderer) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-  // 反射に夜の色味を入れる（赤＝灯・冷白＝夜気・リム＝輪郭）
-  const red = new THREE.PointLight(0xff3a26, 90, 30);
+  // 白地用：赤い灯＋明るい空＋冷フィルで"液体シルバー"の階調（黒沈み防止）
+  const red = new THREE.PointLight(0xff4a36, 75, 30);
   red.position.set(-2.6, -1.8, 3.2);
   scene.add(red);
-  const cool = new THREE.PointLight(0xbfd8ff, 30, 30);
+  const cool = new THREE.PointLight(0xdfeaff, 42, 30);
   cool.position.set(3.2, 2.6, 3.0);
   scene.add(cool);
-  const rim = new THREE.DirectionalLight(0xdfe8ff, 2.4);
-  rim.position.set(3.5, 1.2, -2.5);
-  scene.add(rim);
-  const rim2 = new THREE.DirectionalLight(0xff5a3c, 1.2);
-  rim2.position.set(-2.5, -2.5, -2.0);
-  scene.add(rim2);
+  const key = new THREE.DirectionalLight(0xffffff, 2.2);
+  key.position.set(2.0, 3.0, 2.5);
+  scene.add(key);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x9aa0aa, 1.1);
+  scene.add(hemi);
+  const fill = new THREE.DirectionalLight(0xeaf0ff, 0.9);
+  fill.position.set(-2.4, 1.4, 2.0);
+  scene.add(fill);
 
   const seg = isMobile ? 88 : 128;
   // UV継ぎ目で法線が割れ縦線が出るため、uvを捨てて頂点溶接（シームレス化）
@@ -50,12 +52,12 @@ if (renderer) {
   const base = geo.attributes.position.array.slice();
   const pos = geo.attributes.position;
   const mat = new THREE.MeshPhysicalMaterial({
-    color: 0xd8d8dc,
+    color: 0xc9cdd4,
     metalness: 0.95,
-    roughness: 0.09,
-    clearcoat: 0.5,
+    roughness: 0.16,
+    clearcoat: 0.55,
     clearcoatRoughness: 0.2,
-    envMapIntensity: 1.55,
+    envMapIntensity: 1.0,
   });
   const blob = new THREE.Mesh(geo, mat);
   scene.add(blob);

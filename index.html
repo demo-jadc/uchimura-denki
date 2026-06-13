@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>内村電機工務店｜島根の街に、灯をともす。</title>
 <meta name="description" content="内村電機工務店は1934年から島根全域で、電気・送電・配電・通信・水道・空調の工事を通じて暮らしの裏側を支えてきました。電気を通じて、明るいまちづくりを。" />
-<link rel="stylesheet" href="style.css?v=17" />
+<link rel="stylesheet" href="style.css?v=18" />
 <link rel="stylesheet" href="scroll.css?v=3" />
-<link rel="stylesheet" href="night.css?v=15" />
+<link rel="stylesheet" href="light.css?v=1" />
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
@@ -17,7 +17,7 @@
 
 <!-- モバイル上部バー -->
 <header class="topbar">
-  <div class="topbar__logo">内村<b>電機</b>工務店</div>
+  <div class="topbar__logo"><img class="topbar__logo-img" src="assets/logo-mark-black.png" alt="内村電機工務店" /></div>
   <button class="topbar__burger" id="burger" aria-label="メニュー"><span></span><span></span><span></span></button>
 </header>
 
@@ -26,8 +26,8 @@
   <!-- ============ S0 左サイド固定ナビ ============ -->
   <nav class="sidenav">
     <a href="index.html" class="sidenav__logo">
+      <img class="sidenav__logo-img" src="assets/logo-mark-black.png" alt="内村電機工務店" />
       <span class="sidenav__logo-ja">内村<b>電機</b>工務店</span>
-      <span class="sidenav__logo-en">Uchimura Denki · Since 1934</span>
     </a>
     <div class="sidenav__menu">
       <a class="sidenav__item is-current" href="index.html"><span>ホーム</span><span class="no">00</span></a>
@@ -48,13 +48,14 @@
 
     <!-- ============ S1 ファーストビュー：液体金属（夜の島根に、電気が流れる） ============ -->
     <section class="nfv" id="fv">
-      <div class="nfv__en" aria-hidden="true">UCHIMURA<br />ELECTRIC</div>
+      <div class="nfv__en" aria-hidden="true">UCHIMURA<br />DENKI</div>
       <svg class="nfv__line" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-        <path class="base"  d="M-20 660 H 430 L 500 590 H 880 L 950 700 H 1460" pathLength="1"/>
-        <path class="pulse" d="M-20 660 H 430 L 500 590 H 880 L 950 700 H 1460" pathLength="1"/>
-        <circle class="node" cx="430" cy="660" r="3"/><circle class="node" cx="500" cy="590" r="3"/>
-        <circle class="node" cx="880" cy="590" r="3"/><circle class="node" cx="950" cy="700" r="3"/>
+        <path class="base"  d="M-20 540 H 560 L 620 486 H 980 L 1040 540 H 1460" pathLength="1"/>
+        <path class="pulse" d="M-20 540 H 560 L 620 486 H 980 L 1040 540 H 1460" pathLength="1"/>
+        <circle class="node" cx="560" cy="540" r="3.5"/><circle class="node" cx="620" cy="486" r="3.5"/>
+        <circle class="node" cx="980" cy="486" r="3.5"/><circle class="node" cx="1040" cy="540" r="3.5"/>
       </svg>
+      <div class="nfv__shadow" aria-hidden="true"></div>
       <canvas id="blob"></canvas>
       <div class="nfv__copy">
         <p class="nfv__since" data-reveal style="transition-delay:.25s">SINCE 1934 — SHIMANE, JAPAN</p>
@@ -74,33 +75,32 @@
 
     <!-- ============ S2 理念ステートメント ============ -->
     <section class="section statement reveal" id="statement">
-      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#090C12"/></svg></div>
+      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#ECEEF1"/></svg></div>
       <p class="statement__big">家の明かりも、<br />病院の灯も、まちの夜も<span class="dot">。</span><br />その裏側には、いつも<br />一本の「線」があります<span class="dot">。</span></p>
       <p class="statement__sub">内村電機工務店は九十二年、<br />島根のその線を、絶やさず守ってきました。</p>
     </section>
 
     <!-- ============ S3 6事業ベントグリッド ============ -->
     <section class="section business reveal">
-      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#0E1219"/></svg></div>
+      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#FFFFFF"/></svg></div>
       <p class="section__label">Business</p>
       <h2 class="section__title">島根の暮らしを支える、6つの仕事<span class="dot">。</span></h2>
       <div class="biz-grid">
         <a class="biz-card is-hero" data-en="SOEN" href="business.html">
-          <div class="biz-card__ph" style="background-image:url('assets/night/biz-n-soden.jpg')"></div>
           <div class="biz-card__no">02</div>
           <div><div class="biz-card__name">送電線工事</div><p class="biz-card__desc">高さ80メートルの鉄塔の上で、島根全域に電気を届ける動脈をつなぐ。内村の原点であり、最も誇る現場。</p></div>
         </a>
-        <a class="biz-card" data-en="DENKI" href="business.html"><div class="biz-card__ph" style="background-image:url('assets/night/biz-n-denki.jpg')"></div><div class="biz-card__no">01</div><div class="biz-card__name">電気工事</div></a>
-        <a class="biz-card" data-en="HAIDEN" href="business.html"><div class="biz-card__ph" style="background-image:url('assets/night/biz-n-haiden.jpg')"></div><div class="biz-card__no">03</div><div class="biz-card__name">配電線工事</div></a>
-        <a class="biz-card" data-en="TSUSHIN" href="business.html"><div class="biz-card__ph" style="background-image:url('assets/night/biz-n-tsushin.jpg')"></div><div class="biz-card__no">04</div><div class="biz-card__name">電気通信工事</div></a>
-        <a class="biz-card" data-en="SUIDO" href="business.html"><div class="biz-card__ph" style="background-image:url('assets/night/biz-n-suido.jpg')"></div><div class="biz-card__no">05</div><div class="biz-card__name">水道施設工事</div></a>
-        <a class="biz-card" data-en="KUCHO" href="business.html"><div class="biz-card__ph" style="background-image:url('assets/night/biz-n-kucho.jpg')"></div><div class="biz-card__no">06</div><div class="biz-card__name">給排水・空調設備</div></a>
+        <a class="biz-card" data-en="DENKI" href="business.html"><div class="biz-card__no">01</div><div class="biz-card__name">電気工事</div></a>
+        <a class="biz-card" data-en="HAIDEN" href="business.html"><div class="biz-card__no">03</div><div class="biz-card__name">配電線工事</div></a>
+        <a class="biz-card" data-en="TSUSHIN" href="business.html"><div class="biz-card__no">04</div><div class="biz-card__name">電気通信工事</div></a>
+        <a class="biz-card" data-en="SUIDO" href="business.html"><div class="biz-card__no">05</div><div class="biz-card__name">水道施設工事</div></a>
+        <a class="biz-card" data-en="KUCHO" href="business.html"><div class="biz-card__no">06</div><div class="biz-card__name">給排水・空調設備</div></a>
       </div>
     </section>
 
     <!-- ============ S4 施工実績 ============ -->
     <section class="section works reveal">
-      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#090C12"/></svg></div>
+      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#ECEEF1"/></svg></div>
       <p class="section__label">Works</p>
       <h2 class="section__title">島根の、大きな建物の灯は、<br />私たちが点けました<span class="dot">。</span></h2>
       <div class="works-grid">
@@ -121,10 +121,10 @@
 
     <!-- ============ S5 拠点ネットワーク（島根マップ） ============ -->
     <section class="section network reveal">
-      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#0D1119"/></svg></div>
+      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#EEF1F5"/></svg></div>
       <p class="section__label" style="color:var(--lamp)">Network</p>
-      <h2 class="section__title" style="color:var(--warm-white)">夜になっても、<br />島根のどこかに灯はある<span class="dot" style="color:var(--lamp)">。</span></h2>
-      <p style="color:rgba(247,243,236,0.72);max-width:30em">本社（出雲）と六つの営業所。県東の安来から、県西の益田まで。<br />島根のどこで灯が落ちても、駆けつけられる距離に、私たちはいます。</p>
+      <h2 class="section__title" style="color:var(--ink)">夜になっても、<br />島根のどこかに灯はある<span class="dot" style="color:var(--lamp)">。</span></h2>
+      <p style="color:var(--ink-mute);max-width:30em">本社（出雲）と六つの営業所。県東の安来から、県西の益田まで。<br />島根のどこで灯が落ちても、駆けつけられる距離に、私たちはいます。</p>
       <div class="network__stage">
         <img src="assets/shimane.png" alt="島根県全域の地図" class="network__shimane" />
         <svg class="network__map" viewBox="0 0 1200 655" id="shimaneMap" preserveAspectRatio="xMidYMid meet">
@@ -135,14 +135,14 @@
 
     <!-- ============ S6 採用バナー ============ -->
     <section class="recruit-banner section reveal">
-      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#5E140E"/></svg></div>
+      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#C8352B"/></svg></div>
       <h2 class="recruit-banner__title">島根に、灯をともす人に<br />なりませんか<span class="dot" style="color:#fff">。</span></h2>
       <a href="recruit.html" class="recruit-banner__btn">採用情報を見る →</a>
     </section>
 
     <!-- ============ S7 新着情報 ============ -->
     <section class="section news reveal">
-      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#0E1219"/></svg></div>
+      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#FFFFFF"/></svg></div>
       <p class="section__label">News</p>
       <h2 class="section__title">新着情報<span class="dot">。</span></h2>
       <div class="news-list">
@@ -175,7 +175,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script src="scroll.js?v=4"></script>
-<script src="main.js?v=15"></script>
-<script type="module" src="fv-cyber.js?v=2"></script>
+<script src="main.js?v=16"></script>
+<script type="module" src="fv-cyber.js?v=3"></script>
 </body>
 </html>

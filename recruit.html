@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>採用情報｜内村電機工務店</title>
 <meta name="description" content="島根に、灯をともす人になりませんか。内村電機工務店の採用情報。先輩社員の声、募集職種、働く環境をご紹介します。未経験・新卒・中途歓迎。" />
-<link rel="stylesheet" href="style.css?v=17" />
-<link rel="stylesheet" href="pages.css?v=18" />
+<link rel="stylesheet" href="style.css?v=18" />
+<link rel="stylesheet" href="pages.css?v=19" />
 <link rel="stylesheet" href="scroll.css?v=3" />
-<link rel="stylesheet" href="night.css?v=15" />
+<link rel="stylesheet" href="light.css?v=1" />
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
@@ -17,7 +17,7 @@
 <body>
 
 <header class="topbar">
-  <div class="topbar__logo">内村<b>電機</b>工務店</div>
+  <div class="topbar__logo"><img class="topbar__logo-img" src="assets/logo-mark-black.png" alt="内村電機工務店" /></div>
   <button class="topbar__burger" id="burger" aria-label="メニュー"><span></span><span></span><span></span></button>
 </header>
 
@@ -25,8 +25,8 @@
 
   <nav class="sidenav">
     <a href="index.html" class="sidenav__logo">
+      <img class="sidenav__logo-img" src="assets/logo-mark-black.png" alt="内村電機工務店" />
       <span class="sidenav__logo-ja">内村<b>電機</b>工務店</span>
-      <span class="sidenav__logo-en">Uchimura Denki · Since 1934</span>
     </a>
     <div class="sidenav__menu">
       <a class="sidenav__item" href="index.html"><span>ホーム</span><span class="no">00</span></a>
@@ -58,7 +58,7 @@
 
     <!-- 数字で見る働く環境 -->
     <section class="section reveal" style="background:var(--bg)">
-      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#090C12"/></svg></div>
+      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#ECEEF1"/></svg></div>
       <p class="section__label">Our Workplace</p>
       <h2 class="section__title">数字で見る、内村で働くこと<span class="dot">。</span></h2>
       <div class="recruit-hero-stat">
@@ -72,7 +72,7 @@
 
     <!-- 社員の声 -->
     <section class="section reveal" style="background:var(--paper)">
-      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#0E1219"/></svg></div>
+      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#FFFFFF"/></svg></div>
       <p class="section__label">Voices</p>
       <h2 class="section__title">先輩たちの声<span class="dot">。</span></h2>
       <div class="voice-grid">
@@ -96,7 +96,7 @@
 
     <!-- 募集要項 -->
     <section class="section reveal" style="background:var(--bg)">
-      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#090C12"/></svg></div>
+      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#ECEEF1"/></svg></div>
       <p class="section__label">Positions</p>
       <h2 class="section__title">募集職種<span class="dot">。</span></h2>
       <div class="jobs">
@@ -109,7 +109,7 @@
     </section>
 
     <section class="cta-foot reveal">
-      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#5E140E"/></svg></div>
+      <div class="wave-top"><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0,42 C360,4 560,108 840,112 C1110,116 1260,48 1440,36 L1440,130 L0,130 Z" fill="#C8352B"/></svg></div>
       <h2 class="cta-foot__title">あなたの手で、島根に<br />灯をともしませんか<span class="dot" style="color:#fff">。</span></h2>
       <div class="cta-foot__btns">
         <a class="cta-foot__btn" href="contact.html">応募・お問い合わせ →</a>
@@ -138,7 +138,7 @@
 <a href="recruit.html" class="mobile-cta">採用情報を見る</a>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script src="scroll.js?v=4"></script>
-<script src="main.js?v=15"></script>
-<script type="module" src="hero-blob.js?v=4"></script>
+<script src="main.js?v=16"></script>
+<script type="module" src="hero-blob.js?v=5"></script>
 </body>
 </html>

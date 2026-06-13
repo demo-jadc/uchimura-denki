@@ -1,0 +1,320 @@
+/* ============================================================
+   light.css — 「島根の街に、灯をともす」白基調テーマ（全ページ）
+   (2026-06-13 つっくん指摘で夜サイバー→白基調へ転換。style.css/pages.css/scroll.cssの後に読む)
+   素材言語: 明るいクリーン / 液体シルバー金属 / 内村レッド / 白ガラス
+   黒=怪しい→排除。誠実(白・墨文字)×先進(金属・ガラス)を両立。
+   ============================================================ */
+
+/* ---------- 0. 地と光 ---------- */
+body{
+  background:
+    radial-gradient(1200px 820px at 70% 4%, #FFFFFF 0%, transparent 60%),
+    var(--bg);
+}
+::selection{ background: var(--red); color: #fff; }
+.dot{ color: var(--red); }
+
+/* ---------- 1. サイドナビ（白ガラス）＋ロゴ ---------- */
+.sidenav{
+  background: linear-gradient(168deg, rgba(255,255,255,0.92), rgba(255,255,255,0.74));
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border-right: 1px solid var(--line);
+  box-shadow: 6px 0 36px rgba(23,26,32,0.06);
+}
+.sidenav__logo-img{ display:block; width: 168px; max-width: 80%; height:auto; margin-bottom: 4px; }
+.sidenav__item.is-current{ color: var(--red); }
+.sidenav__item.is-current .no{ color: var(--red); }
+.sidenav__item:hover{ background: rgba(23,26,32,0.04); color: var(--red); }
+.sidenav__cta{
+  background: linear-gradient(120deg, var(--red-bright, #E03328), var(--red)); color:#fff;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(200,53,43,0.28);
+  transition: transform .3s, box-shadow .3s;
+}
+.sidenav__cta:hover{ transform: translateY(-1px); box-shadow: 0 12px 28px rgba(200,53,43,0.4); }
+@media (max-width: 900px){
+  .topbar{
+    background: rgba(255,255,255,0.82);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar__logo-img{ height: 18px; width:auto; display:block; }
+  .topbar__burger span{ background: var(--ink); }
+  .topbar__burger{ background: transparent; border: 0; cursor: pointer; }
+  .sidenav{ background: rgba(255,255,255,0.96); }
+}
+
+/* ---------- 2. トップFV「液体金属」(.nfv / index.html) ---------- */
+.nfv{ position: relative; min-height: 100svh; overflow: hidden; }
+.nfv [data-reveal]{ opacity: 0; transform: translateY(16px);
+  transition: opacity .9s ease, transform 1s var(--ease); }
+body.is-in .nfv [data-reveal]{ opacity: 1; transform: none; }
+
+/* 巨大英字 UCHIMURA DENKI（造形の前面・主役。墨よりグレー寄り・金属が透ける） */
+.nfv__en{
+  position: absolute; z-index: 5; right: 2.8vw; top: 50%; transform: translateY(-52%);
+  font-family: "Space Grotesk", sans-serif; font-weight: 700;
+  font-size: clamp(70px, 9.6vw, 150px); line-height: .92; text-align: right;
+  letter-spacing: -0.02em; user-select: none; pointer-events: none;
+  color: rgba(58,64,74,0.13);
+  -webkit-text-stroke: 2px rgba(58,64,74,0.74);
+  text-shadow: 0 6px 26px rgba(255,255,255,0.5);
+  opacity: 0; transition: opacity 1.6s ease .3s;
+}
+body.is-in .nfv__en{ opacity: 1; }
+
+/* 電流ライン（造形を横切って走る赤） */
+.nfv__line{ position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+.nfv__line path{ fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.nfv__line .base{ stroke: rgba(200,53,43,0.22); }
+.nfv__line .pulse{
+  stroke: var(--red-bright, #E03328); stroke-dasharray: .08 .92; stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 5px rgba(224,51,40,0.7));
+  animation: nightTravel 3.4s linear infinite;
+}
+.nfv__line .node{ fill: var(--red-bright, #E03328); filter: drop-shadow(0 0 4px rgba(224,51,40,0.6)); }
+@keyframes nightTravel{ from{ stroke-dashoffset: 1; } to{ stroke-dashoffset: 0; } }
+
+/* 金属の接地影（白地で浮かせない） */
+.nfv__shadow{
+  position: absolute; z-index: 1; right: 6vw; top: 56%; width: min(38vw,540px); height: 90px;
+  background: radial-gradient(closest-side, rgba(23,26,32,0.2), transparent 78%);
+  filter: blur(6px); pointer-events: none;
+}
+
+#blob{
+  position: absolute; z-index: 2; right: 0; top: 50%; transform: translateY(-50%);
+  width: min(46vw, 720px); aspect-ratio: 1/1;
+  opacity: 0; transition: opacity 1.6s ease .2s;
+}
+body.is-in #blob{ opacity: 1; }
+body.no-webgl #blob{ display: none; }
+
+.nfv__copy{ position: absolute; z-index: 3; left: clamp(24px, 5.5vw, 84px); top: 50%; transform: translateY(-52%); max-width: 640px; }
+.nfv__since{ font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .22em; color: var(--ink-mute); margin-bottom: 24px; }
+.nfv__since::before{
+  content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 12px;
+  background: var(--red); box-shadow: 0 0 8px rgba(200,53,43,0.5);
+}
+.nfv__title{ font-weight: 900; font-size: clamp(38px, 5.2vw, 78px); line-height: 1.22; letter-spacing: .01em; color: var(--ink); text-wrap: pretty; line-break: strict; }
+.t-glow{ color: var(--red); }
+.nfv__lead{ margin-top: 26px; font-size: clamp(13px, 1.05vw, 15px); line-height: 2.15; letter-spacing: .05em; font-weight: 500; color: rgba(23,26,32,0.64); }
+
+.nfv__hud{ position: absolute; z-index: 4; top: 38px; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .2em; color: var(--ink-mute); }
+.hud--tl{ left: clamp(24px, 5.5vw, 84px); }
+.hud--tr{ right: clamp(24px, 5.5vw, 84px); }
+
+.nfv__stats{ position: absolute; z-index: 4; left: clamp(24px, 5.5vw, 84px); bottom: 44px; display: flex; list-style: none; margin: 0; padding: 0; }
+.nfv__stats li{ padding: 0 clamp(16px, 2.4vw, 34px); border-left: 1px solid var(--line); }
+.nfv__stats li:first-child{ padding-left: 0; border-left: none; }
+.nfv__stats .num{ display: block; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: clamp(22px, 2.1vw, 32px); line-height: 1.1; color: var(--ink); }
+.nfv__stats .num::after{ content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 7px; vertical-align: 8px; background: var(--red); box-shadow: 0 0 6px rgba(200,53,43,0.5); }
+.nfv__stats .label{ font-family: "IBM Plex Mono", monospace; font-size: 9.5px; letter-spacing: .22em; color: var(--ink-mute); margin-top: 6px; display: block; }
+
+.nfv__scroll{ position: absolute; z-index: 4; right: clamp(24px, 5.5vw, 84px); bottom: 44px; display: flex; align-items: center; gap: 14px;
+  font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .3em; color: var(--ink-mute); }
+.nfv__scroll i{ display: block; width: 56px; height: 1px; background: rgba(23,26,32,0.2); position: relative; overflow: hidden; }
+.nfv__scroll i::after{ content: ""; position: absolute; left: 0; top: 0; width: 18px; height: 1px; background: var(--red);
+  animation: nightScrollHint 2.2s cubic-bezier(.4,0,.6,1) infinite; }
+@keyframes nightScrollHint{ from{ transform: translateX(-20px); } to{ transform: translateX(60px); } }
+
+@media (max-width: 900px){
+  .nfv{ min-height: 100svh; padding-top: 60px; }
+  .nfv__copy{ left: 24px; right: 24px; top: 14%; transform: none; max-width: none; }
+  .nfv__title{ font-size: clamp(32px, 9.4vw, 44px); }
+  .nfv__lead{ font-size: 12.5px; line-height: 2; margin-top: 20px; color: rgba(23,26,32,0.72); }
+  .nfv__en{ right: -5vw; top: auto; bottom: 16%; transform: none; font-size: 22vw; line-height: .9;
+    color: rgba(58,64,74,0.12); -webkit-text-stroke: 1.6px rgba(58,64,74,0.66); }
+  #blob{ right: auto; left: 50%; top: auto; bottom: 18%; transform: translateX(-50%); width: 88vw; max-width: 440px; }
+  .nfv__shadow{ right: auto; left: 50%; top: auto; bottom: 19%; transform: translateX(-50%); width: 72vw; }
+  .nfv__hud{ display: none; }
+  .nfv__stats{ left: 24px; right: 24px; bottom: 26px; flex-wrap: wrap; row-gap: 14px; }
+  .nfv__stats li{ flex: 1 1 40%; padding: 0 0 0 14px; }
+  .nfv__stats li:nth-child(3){ border-left: none; padding-left: 0; }
+  .nfv__stats .num{ font-size: 21px; }
+  .nfv__scroll{ display: none; }
+}
+
+/* ---------- 3. 下層ページヒーロー（白）＋電流の継続モチーフ ---------- */
+.page-hero{ background: linear-gradient(168deg, #F7F8FB 0%, var(--bg) 72%); }
+.page-hero__en{
+  color: rgba(58,64,74,0.10); -webkit-text-stroke: 1px rgba(58,64,74,0.5);
+  opacity: 1; font-style: normal;
+}
+.page-hero::before{
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; z-index: 2;
+  background: rgba(200,53,43,0.18);
+}
+.page-hero::after{
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; z-index: 2;
+  background: linear-gradient(90deg, transparent 40%, var(--red-bright, #E03328) 50%, transparent 60%);
+  background-size: 200% 100%;
+  filter: drop-shadow(0 0 5px rgba(224,51,40,0.6));
+  animation: heroCurrent 4.2s linear infinite;
+}
+@keyframes heroCurrent{ from{ background-position: 200% 0; } to{ background-position: -200% 0; } }
+.page-hero__title{ text-wrap: pretty; line-break: strict; word-break: keep-all; }
+@media (max-width: 760px){ .page-hero__title{ font-size: clamp(26px, 7.4vw, 34px); } }
+
+/* ---------- 4. カード（白・ソフトシャドウ＋光沢スイープ） ---------- */
+.biz-card, .work-card, .office-card, .voice-card, .policy-card, .cert-chip{
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 10px rgba(23,26,32,0.04);
+  position: relative; overflow: hidden;
+}
+.biz-card:hover, .works-grid--page .work-card:hover, .office-card:hover, .voice-card:hover{
+  border-color: rgba(200,53,43,0.4);
+  box-shadow: 0 18px 44px rgba(23,26,32,0.1), 0 0 0 1px rgba(200,53,43,0.06);
+}
+.biz-card.is-hero{ background: linear-gradient(150deg, #fff, #FBEDEB); }
+.office-card.is-hq{ background: linear-gradient(150deg, #fff, #FBEDEB); }
+.biz-card__no{ color: var(--red); }
+.section__label{ color: var(--red); }
+.section__label::before{ background: var(--red); }
+.page-hero__label{ color: var(--red); }
+.page-hero__label::before{ background: var(--red); }
+.biz-row__no, .work-cat__h .n, .policy-card__no, .history__year, .voice-card__who b, .job-row__arrow{ color: var(--red); }
+.office-card__badge, .biz-row__tags span, .news-row .cat, .job-row__name .tag{ color: var(--red); border-color: rgba(200,53,43,0.45); }
+.recruit-hero-stat .num{ color: var(--red); }
+.crumbs a:hover{ color: var(--red); }
+
+/* 光沢スイープ */
+.biz-card::after, .work-card::after, .office-card::after, .voice-card::after, .policy-card::after, .cert-chip::after{
+  content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,0.5) 50%, transparent 58%);
+  transform: translateX(-130%); transition: transform .9s var(--ease);
+}
+.biz-card:hover::after, .work-card:hover::after, .office-card:hover::after,
+.voice-card:hover::after, .policy-card:hover::after, .cert-chip:hover::after{ transform: translateX(130%); }
+
+/* 6事業カード＝タイポの白景（白地で番号と巨大ENを淡墨で） */
+.biz-card::before{
+  content: attr(data-en); position: absolute; right: 12px; bottom: 2px; z-index: 1; pointer-events: none;
+  font-family: "Space Grotesk", sans-serif; font-weight: 700; line-height: 1; letter-spacing: -0.02em;
+  font-size: clamp(44px, 4.4vw, 72px); color: transparent; -webkit-text-stroke: 1px rgba(23,26,32,0.10);
+}
+.biz-card.is-hero::before{ font-size: clamp(96px, 11vw, 170px); right: 16px; bottom: 6px; -webkit-text-stroke: 1px rgba(23,26,32,0.12); }
+@media (max-width: 900px){
+  .biz-card::before{ font-size: 38px; -webkit-text-stroke: 1px rgba(23,26,32,0.08); }
+  .biz-card.is-hero::before{ font-size: 88px; -webkit-text-stroke: 1px rgba(23,26,32,0.09); }
+}
+.biz-card__no{
+  font-family: "Space Grotesk", sans-serif; font-weight: 700; line-height: 1;
+  font-size: clamp(30px, 2.6vw, 44px); color: transparent; -webkit-text-stroke: 1.2px rgba(200,53,43,0.7);
+  margin-bottom: 14px;
+}
+.biz-card.is-hero .biz-card__no{ font-size: clamp(52px, 5.4vw, 84px); }
+.biz-card:hover .biz-card__no{ -webkit-text-stroke: 1.2px rgba(200,53,43,1); }
+
+/* ---------- 5. 実写施工写真＝明るいトーン（信頼の資産・残す） ---------- */
+.work-card__media{ background: linear-gradient(135deg, #E7EAEF, #D9DEE6); }
+.work-card__media.ph::after{
+  background: linear-gradient(180deg, rgba(10,12,16,0) 48%, rgba(10,12,16,0.42) 100%);
+}
+.work-card__media .tag{
+  background: rgba(255,255,255,0.88); color: var(--red); border: 1px solid rgba(255,255,255,0.9);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.work-card__media.ph .tag{ background: rgba(255,255,255,0.9); color: var(--red); }
+.works-grid--page .work-card__media.m-pub{ background: linear-gradient(135deg, var(--sky), #b9d4e6); }
+.works-grid--page .work-card__media.m-med{ background: linear-gradient(135deg, #8FB89E, #b9d6c4); }
+.works-grid--page .work-card__media.m-pow{ background: linear-gradient(135deg, #E0A06A, #f0c178); }
+.biz-row__media{ background: linear-gradient(150deg, #EDEFF3, #DFE3EA); border-color: var(--line); }
+.biz-row__media.ph{ position: relative; }
+.biz-row__media.ph::after{
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10,12,16,0) 55%, rgba(10,12,16,0.28));
+}
+.about-photo{ position: relative; border-color: var(--line); }
+
+/* ---------- 6. セクション色（白基調で統一・network/footerも明るく） ---------- */
+.network{ background: linear-gradient(180deg, #EEF1F5 0%, #E4E8EE 100%); color: var(--ink); }
+.network .section__title{ color: var(--ink); }
+.network__shimane{ filter: none; }
+.footer{ background: linear-gradient(180deg, #F2F4F7 0%, #E9ECF1 100%); color: var(--ink-mute); }
+.footer__top{ border-bottom-color: var(--line); }
+.footer__brand-ja{ color: var(--ink); }
+.footer__col .h{ color: var(--ink); }
+.footer__col a:hover{ color: var(--red); }
+.history::before{ background: linear-gradient(var(--red), var(--lamp-amber)); opacity: .5; }
+.history__row::before{ background: var(--red); box-shadow: 0 0 0 4px var(--bg); }
+
+/* 採用バナー/CTA帯＝内村レッドの帯（黒を使わない・明るく力強い） */
+.recruit-banner, .cta-foot{
+  background:
+    radial-gradient(900px 460px at 50% -10%, #E0382B, transparent 70%),
+    linear-gradient(120deg, var(--red) 0%, #A82418 100%);
+  color: #fff;
+}
+.recruit-banner__title, .cta-foot__title{ color: #fff; }
+.recruit-banner__btn, .cta-foot__btn{ border-radius: 999px; box-shadow: 0 10px 26px rgba(0,0,0,0.16); }
+.recruit-banner__btn, .cta-foot__btn{ background:#fff; color: var(--red); }
+.cta-foot__btn.is-ghost{ background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.7); }
+
+/* フォーム（白・クリーン入力） */
+.form__field input, .form__field textarea, .form__field select{
+  background: #fff; border-color: var(--line); color: var(--ink);
+}
+.form__field input:focus, .form__field textarea:focus, .form__field select:focus{
+  border-color: var(--red); box-shadow: 0 0 0 3px rgba(200,53,43,0.12);
+}
+.form__submit{
+  background: linear-gradient(120deg, #E03328, var(--red)); color:#fff;
+  border-radius: 999px; box-shadow: 0 8px 20px rgba(200,53,43,0.26);
+}
+.form__submit:hover{ background: linear-gradient(120deg, #E03328, #A82418); }
+.work-filter span.is-on{ background: var(--red); border-color: var(--red); color:#fff; }
+
+/* 進捗バー＝電流（赤） */
+.scroll-progress{ background: linear-gradient(90deg, var(--red), #E03328); box-shadow: 0 0 10px rgba(200,53,43,0.4); }
+
+/* ---------- 7. 下層ヒーローの液体金属（継続モチーフ・小型） ---------- */
+.hero-blob{
+  position: absolute; z-index: 1; right: clamp(-30px, 1.5vw, 70px); top: 52%; transform: translateY(-50%);
+  width: min(44vw, 680px); aspect-ratio: 1/1; opacity: 0; transition: opacity 1.4s ease .2s; pointer-events: none;
+}
+.hero-blob.is-on{ opacity: 1; }
+/* 金属の接地影 */
+.hero-blob-shadow{
+  position:absolute; z-index:0; right: clamp(10px,4vw,110px); top: 64%; width: min(34vw,440px); height: 70px;
+  background: radial-gradient(closest-side, rgba(23,26,32,0.16), transparent 78%); filter: blur(6px); pointer-events:none;
+}
+@media (max-width: 900px){
+  .page-hero{ min-height: 100svh; padding-top: 96px; padding-bottom: 90px; }
+  .hero-blob{ top: auto; right: auto; left: 50%; bottom: 17%; transform: translateX(-50%); width: 88vw; max-width: 440px; }
+  .hero-blob-shadow{ display:none; }
+  .page-hero__en{ top: auto; bottom: 17%; right: -5vw; font-size: 21vw; line-height: .9;
+    color: rgba(58,64,74,0.10); -webkit-text-stroke: 1px rgba(58,64,74,0.46); }
+  .statement__sub br{ display: none; }
+  .statement__sub{ text-wrap: pretty; max-width: 92%; }
+  .page-hero__lead{ color: rgba(23,26,32,0.82); }
+}
+
+/* 理念＝「一本の線」が天から降りてくる（赤） */
+.statement{ position: relative; background: var(--bg); }
+.statement::before{
+  content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: clamp(70px, 11vw, 150px); z-index: 1;
+  background: linear-gradient(180deg, var(--red), transparent);
+  box-shadow: 0 0 10px rgba(200,53,43,0.4);
+}
+.statement__big{ color: var(--ink); }
+
+/* 代表メッセージのビジュアル＝白パネル＋発光する赤い「灯」 */
+.message__visual{
+  align-items: center; border: 1px solid var(--line);
+  background:
+    radial-gradient(420px 420px at 50% 56%, rgba(200,53,43,0.10), transparent 70%),
+    linear-gradient(160deg, #F4F6F9, #E9ECF1);
+}
+.message__glyph{
+  font-weight: 900; font-size: clamp(150px, 15vw, 240px); line-height: 1;
+  color: rgba(200,53,43,0.12); -webkit-text-stroke: 1px rgba(200,53,43,0.5);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .nfv [data-reveal]{ transition: none; }
+  .nfv__line .pulse, .nfv__scroll i::after, .page-hero::after{ animation: none; }
+}
