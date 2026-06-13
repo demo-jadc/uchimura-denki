@@ -192,6 +192,23 @@ body.no-webgl #blob{ display: none; }
 .biz-card:hover::after, .work-card:hover::after, .office-card:hover::after,
 .voice-card:hover::after, .policy-card:hover::after, .cert-chip:hover::after{ transform: translateX(130%); }
 
+/* 6事業カードに新アセット（鏡面シルバー・グレー基調）を敷く場合 */
+.biz-card__ph{
+  position: absolute; inset: 0; z-index: 0;
+  background-size: cover; background-position: center;
+  transition: transform .9s var(--ease);
+}
+.biz-card__ph::after{
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(118deg, rgba(255,255,255,0.95) 20%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0.06) 80%);
+}
+.biz-card.is-hero .biz-card__ph::after{
+  background: linear-gradient(112deg, rgba(255,255,255,0.95) 30%, rgba(255,255,255,0.55) 62%, rgba(255,255,255,0.04) 88%);
+}
+.biz-card:hover .biz-card__ph{ transform: scale(1.05); }
+/* 画像を敷いたカードは巨大ENタイポを隠す（重複防止） */
+.biz-card:has(.biz-card__ph)::before{ display: none; }
+
 /* 6事業カード＝タイポの白景（白地で番号と巨大ENを淡墨で） */
 .biz-card::before{
   content: attr(data-en); position: absolute; right: 12px; bottom: 2px; z-index: 1; pointer-events: none;
