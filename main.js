@@ -21,13 +21,13 @@
 
   // ===== S5 島根マップ：本社→営業所へ順に灯がともる =====
   var SITES = [
-    { x: 720, y: 338, main: true, label: '本社（出雲）' },
-    { x: 685, y: 398, label: '雲南' },
-    { x: 838, y: 300, label: '松江' },
-    { x: 908, y: 278, label: '安来' },
-    { x: 568, y: 402, label: '大田' },
-    { x: 412, y: 454, label: '浜田' },
-    { x: 262, y: 512, label: '益田' }
+    { x: 705, y: 345, main: true, label: '本社（出雲）' },
+    { x: 788, y: 388, label: '雲南' },
+    { x: 905, y: 278, label: '松江' },
+    { x: 332, y: 580, label: '津和野' },
+    { x: 565, y: 400, label: '大田' },
+    { x: 415, y: 458, label: '浜田' },
+    { x: 213, y: 518, label: '益田' }
   ];
   var g = document.getElementById('mapDots');
   if (g) {
